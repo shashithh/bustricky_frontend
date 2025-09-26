@@ -26,7 +26,7 @@ export function ETicket() {
   useEffect(() => {
     const fetchBooking = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/bookings/${bookingId}`);
+        const res = await axios.get(`http://localhost:5000/api/booking/${bookingId}`);
         setBooking(res.data.booking);
       } catch (err) {
         console.error("Error fetching booking:", err);
@@ -89,7 +89,7 @@ export function ETicket() {
           <div className="p-6">
             <h2 className="text-lg font-semibold mb-3">Journey Details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-              <div><div className="text-gray-600 text-sm">Bus</div><div className="font-medium">{booking.bus.name}</div></div>
+              {/* <div><div className="text-gray-600 text-sm">Bus</div><div className="font-medium">{booking.bus.name}</div></div> */}
               <div><div className="text-gray-600 text-sm">Date</div><div className="font-medium flex items-center"><CalendarIcon size={16} className="mr-1 text-blue-600" />{new Date(booking.date).toLocaleDateString()}</div></div>
               <div><div className="text-gray-600 text-sm">Route</div><div className="font-medium flex items-center"><MapPinIcon size={16} className="mr-1 text-blue-600" />{booking.route.from} → {booking.route.to}</div></div>
               <div><div className="text-gray-600 text-sm">Seats</div><div className="font-medium">{booking.seats.map(s => s.name).join(", ")}</div></div>

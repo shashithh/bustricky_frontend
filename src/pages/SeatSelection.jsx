@@ -72,6 +72,7 @@ export function SeatSelection() {
     // Navigate to Payment page with route object and booking info
     navigate(`/payment/${Date.now()}`, {
       state: {
+        // userId: sessionStorage.getItem("userId"),
         route,
         travelDate,
         selectedSeats,

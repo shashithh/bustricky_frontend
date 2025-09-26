@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CheckCircleIcon, ChevronRightIcon, CreditCardIcon, LockIcon } from "lucide-react";
+import axios from "axios";
 
 export function Payment() {
   const location = useLocation();
@@ -33,7 +34,7 @@ export function Payment() {
     setCardDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handlePayment = (e) => {
+  const handlePayment = async (e) => {
     e?.preventDefault();
 
     if (paymentMethod === "card") {
@@ -44,11 +45,33 @@ export function Payment() {
     }
 
     setIsProcessing(true);
-    setTimeout(() => {
+
+    try {
+      // ✅ Create booking in backend
+      const res = await axios.post("http://localhost:5000/api/booking", {
+        // bus: route.busId, // backend expects ObjectId of bus
+        route: route._id, // backend expects ObjectId of route
+        passenger: passengerDetails,
+        seats: selectedSeats,
+        totalAmount,
+        paymentStatus: "Paid",
+        date: travelDate,
+      });
+
+      const newBooking = res.data.booking;
+
+      setTimeout(() => {
+        setIsProcessing(false);
+        setPaymentComplete(true);
+
+        // ✅ Redirect to E-Ticket with real booking ID
+        setTimeout(() => navigate(`/e-ticket/${newBooking._id}`), 2000);
+      }, 1500);
+    } catch (err) {
+      console.error("Error creating booking:", err);
       setIsProcessing(false);
-      setPaymentComplete(true);
-      setTimeout(() => navigate(`/e-ticket/${bookingId}`), 2000);
-    }, 2000);
+      alert("❌ Failed to create booking. Please try again.");
+    }
   };
 
   return (
